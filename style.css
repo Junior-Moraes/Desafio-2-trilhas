@@ -210,8 +210,15 @@ body {
         min-height: 250px;
     }
 
+    .imagem-trilhas {
+        width: 100%;
+        height: 250px;
+        min-height: 250px;
+        object-fit: cover;
+    }
+    
     .botoes {
         justify-content: center;
     }
-
+    
 }
