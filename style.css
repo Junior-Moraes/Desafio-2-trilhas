@@ -1,0 +1,210 @@
+
+/* ========================================
+   1. CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #1c1c1c;
+    color: #222222;
+}
+
+.pagina {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+
+/* ========================================
+   2. ÁREA DO FORMULÁRIO
+======================================== */
+
+.area-formulario {
+    width: 50%;
+    background-color: #ffffff;
+    padding: 40px;
+}
+
+.area-formulario header {
+    margin-bottom: 30px;
+}
+
+.area-formulario h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.area-formulario header p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.5;
+    max-width: 450px;
+}
+
+.area-formulario h2 {
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+
+/* ========================================
+   3. CAMPOS DO FORMULÁRIO
+======================================== */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.campo label {
+    font-size: 13px;
+    color: #555555;
+    margin-bottom: 8px;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #333333;
+    outline: none;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #243ca5;
+}
+
+.campo select {
+    cursor: pointer;
+}
+
+
+/* ========================================
+   4. MENSAGENS DE ERRO
+======================================== */
+
+.campo small {
+    color: #e53935;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.campo small:empty {
+    display: none;
+}
+
+
+/* ========================================
+   5. TERMOS E CONDIÇÕES
+======================================== */
+
+.campo-termos {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 28px;
+    margin-bottom: 35px;
+}
+
+.campo-termos input {
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+.campo-termos label {
+    font-size: 13px;
+    color: #666666;
+    line-height: 1.5;
+}
+
+.campo-termos a {
+    color: #e84427;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   6. BOTÕES
+======================================== */
+
+.botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.botoes button {
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botoes button:first-child {
+    background-color: #ffffff;
+    color: #e84427;
+    border: 1px solid #e84427;
+}
+
+.botoes button:last-child {
+    background-color: #e84427;
+    color: #ffffff;
+    border: 1px solid #e84427;
+}
+
+
+/* ========================================
+   7. PAINEL VISUAL
+======================================== */
+
+.painel-visual {
+    width: 50%;
+    min-height: 100vh;
+    background-color: #243ca5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ========================================
+   8. RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .pagina {
+        flex-direction: column;
+    }
+
+    .area-formulario {
+        width: 100%;
+        padding: 30px 22px;
+    }
+
+    .painel-visual {
+        width: 100%;
+        min-height: 250px;
+    }
+
+    .botoes {
+        justify-content: center;
+    }
+
+}
