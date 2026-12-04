@@ -101,3 +101,60 @@ function validarCpf() {
   tirarErro('cpf', 'erro-cpf');
   return true;
 }
+
+// data de nascimento
+function validarNascimento() {
+  let texto = document.getElementById('data-nascimento').value;
+  let partes = texto.split('/');
+
+  if (partes.length != 3 || partes[0].length != 2 || partes[1].length != 2 || partes[2].length != 4) {
+    mostrarErro('data-nascimento', 'erro-data', 'Use o formato DD/MM/AAAA');
+    return false;
+  }
+
+  let dia = Number(partes[0]);
+  let mes = Number(partes[1]);
+  let ano = Number(partes[2]);
+
+  // no javascript o mes comeca do 0, por isso o mes - 1
+  let data = new Date(ano, mes - 1, dia);
+
+  // parte para não usar datas que não existe
+  if (data.getDate() != dia || data.getMonth() != mes - 1 || data.getFullYear() != ano) {
+    mostrarErro('data-nascimento', 'erro-data', 'Essa data não existe');
+    return false;
+  }
+
+  let hoje = new Date();
+  if (data > hoje) {
+    mostrarErro('data-nascimento', 'erro-data', 'A data não pode ser no futuro');
+    return false;
+  }
+
+  tirarErro('data-nascimento', 'erro-data');
+  return true;
+}
+
+
+// eventos
+
+// quando sai do campo ja confere
+document.getElementById('telefone').addEventListener('blur', validarTelefone);
+document.getElementById('email').addEventListener('blur', validarEmail);
+document.getElementById('cpf').addEventListener('blur', validarCpf);
+document.getElementById('data-nascimento').addEventListener('blur', validarNascimento);
+
+// pega o botao "Realizar inscrição" (e o ultimo botao da div .botoes)
+let botaoInscricao = document.querySelector('.botoes button:last-child');
+
+// quando clica no botao confere tudo
+botaoInscricao.addEventListener('click', function () {
+  let nascimentoOk = validarNascimento();
+  let cpfOk = validarCpf();
+  let emailOk = validarEmail();
+  let telefoneOk = validarTelefone();
+
+  if (nascimentoOk && cpfOk && emailOk && telefoneOk) {
+    alert('Inscrição feita com sucesso!');
+  }
+});
